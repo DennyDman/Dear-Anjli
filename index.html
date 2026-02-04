@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anjali ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  overflow:hidden;
+}
+
+/* flying hearts */
+.flying-hearts{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.heart-fly{position:absolute;bottom:-20px;font-size:20px;animation:fly 6s linear infinite;}
+@keyframes fly{to{transform:translateY(-110vh);opacity:0;}}
+
+/* pages */
+.page{
+  display:none;
+  text-align:center;
+  width:90%;
+  max-width:440px;
+  background:rgba(255,255,255,0.15);
+  padding:25px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  z-index:1;
+}
+.page.active{display:block;}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#yes{background:white;color:#ff4d6d;font-weight:bold;}
+#no{background:#ff1e4d;color:white;position:absolute;}
+.buttons{position:relative;height:120px;}
+
+.heart{font-size:38px;animation:pulse 1s infinite;}
+@keyframes pulse{50%{transform:scale(1.2);}}
+
+/* gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.gallery img{
+  width:100%;
+  height:110px;
+  object-fit:cover;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+.gallery img:hover{transform:scale(1.05);}
+
+/* zoom */
+.zoom{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+.zoom img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:15px;
+}
+.zoom span{
+  position:absolute;
+  top:20px;
+  right:25px;
+  font-size:30px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flying-hearts" id="hearts"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="heart">❤️</div>
+  <h2>Anjali ❤️</h2>
+  <p>Will you be my Valentine?</p>
+
+  <div class="buttons">
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 💔</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h2>Yay Anji 😍</h2>
+  <p>I knew it ❤️</p>
+  <button onclick="nextPage(3)">Next ➜</button>
+</div>
+
+<!-- PAGE 3 GALLERY -->
+<div class="page" id="page3">
+  <h2>Our Memories 📸</h2>
+  <p>Tap any photo to zoom 💕</p>
+
+  <div class="gallery">
+    <img src="image/photo1.jpg" onclick="zoom(this.src)">
+    <img src="image/photo2.jpg" onclick="zoom(this.src)">
+    <img src="image/photo3.jpg" onclick="zoom(this.src)">
+    <img src="image/photo4.jpg" onclick="zoom(this.src)">
+    <img src="image/photo5.jpg" onclick="zoom(this.src)">
+    <img src="image/photo6.jpg" onclick="zoom(this.src)">
+  </div>
+
+  <button onclick="nextPage(4)">Next ➜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h2>Love You Anji ❤️</h2>
+  <p>Happy Valentine’s Day 😘</p>
+</div>
+
+<!-- ZOOM -->
+<div class="zoom" id="zoomBox" onclick="closeZoom()">
+  <span>✖</span>
+  <img id="zoomImg">
+</div>
+
+<script>
+/* hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart-fly";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  document.getElementById("hearts").appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+
+/* pages */
+document.getElementById("yes").onclick=()=>nextPage(2);
+function nextPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+}
+
+/* no button */
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+no.onclick=()=>{
+  no.style.transform=`scale(${(no.dataset.s=no.dataset.s?no.dataset.s*0.85:0.85)})`;
+  yes.style.transform=`scale(${(yes.dataset.s=yes.dataset.s?yes.dataset.s*1.15:1.15)})`;
+  no.style.left=Math.random()*120+"px";
+  no.style.top=Math.random()*60+"px";
+};
+
+/* zoom */
+function zoom(src){
+  document.getElementById("zoomImg").src=src;
+  document.getElementById("zoomBox").style.display="flex";
+}
+function closeZoom(){
+  document.getElementById("zoomBox").style.display="none";
+}
+</script>
+
+</body>
+</html>
